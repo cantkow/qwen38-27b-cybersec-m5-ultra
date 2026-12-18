@@ -1,0 +1,70 @@
+# The recipe's defaults. `local.toml` next to this file overrides them for this Mac (copy local.example.toml); an
+# environment variable of the same name in upper case overrides both (PORT=8090 python3 -m mac up).
+
+[model]
+repo = "BobClawblaw/Qwen3.8-27B-Cybersec-Mixed"
+revision = "3d5405b4039c7d66f1f73cc156eceb0b1d9b1807"
+served_name = "Qwen3.8-27B-Cybersec"
+# repositories whose snapshot at the same revision is the same git tree; `pull` serves a cached copy of any of them
+# instead of downloading 147 GiB twice (comma-separated; none known for the 6-bit checkpoint)
+same_as = ""
+
+[engine]
+tensorfold_repo = "https://github.com/BobClawblaw/TensorFold.git"   # the flashnext-shared-vision branch (upstream PR #986)
+tensorfold_sha = "077998f7d9b14adebec3a2acc2caa47ff7ae6ec7"     # PR #986 on #606: main's engine, images and video, image chats cached, structured output
+tensorfold_src = "~/github/TensorFold"   # a checkout holding the sha; `build` adds a worktree at it under tf_cache
+zig = "~/.local/zig/zig"                 # Zig 0.17.0 (.zig-version in the checkout)
+zig_cpu = "apple_m1"
+# a prebuilt tensorfold-native to serve with instead of the pinned build (a branch under test, say PR #519 for --learn);
+# empty builds the pinned sha
+binary = ""
+
+[local]
+host = "127.0.0.1"
+port = 21910
+hf_cache = "~/.cache/huggingface"
+tf_cache = "~/.cache/tensorfold-qwen38-cybersec"
+request_log = ""                         # a file for TENSORFOLD_REQUEST_LOG; empty logs no requests
+
+[serve]
+profile = "chat"                 # chat (MTP drafts, the default) | reference (--no-drafts, the exactness reference)
+# the window: the checkpoint's trained 262,144 (plain rotary), or up to 1,048,576 with static YaRN x4 (the README's 1M window)
+context = 65536
+drafts = false
+thinking = true
+max_tokens = 4096
+temperature = "0"                # the server default: greedy unless a request sends a temperature
+prompt_cache_gib = 4             # kept prompt states, so an agent's next call reads only its new turns (~1 GiB a 32k one); -1 the engine's default
+prompt_cache_over_cap = true     # --prompt-cache-over-cap with a size above 0: the cache may pass the engine's 70% share
+keep_warm = 86400                # seconds after a request the idle keepalive (a 16-byte copy every 400 ms) holds the set
+learn = false                    # shared prefixes (a system prompt and its tools) kept on disk across restarts (--learn, v1.0.7)
+learn_dir = ""                   # where learned states live; empty: the engine's default
+learn_gib = 0                    # their budget; 0: the engine's default
+vision = false                    # image input (image_url parts: data URLs or public https URLs; PNG, JPEG and WebP)
+vision_image_tokens = 4096       # image tokens a request may hold in all (a 2000x1500 photo takes 2,914)
+vision_max_images = 4            # images a request may hold
+video = true                     # video input (video_url parts): builds libtfvideo over a static FFmpeg 9.0.2 once
+vision_urls = false               # image and video parts at public https URLs, fetched by the server (--vision-urls)
+vision_video_tokens = 16384      # visual tokens a request's videos share (a 30 s 720p clip takes about 8,000)
+parallel = 2                     # streams at once (upstream PR #606's shared lane path), each at the full context; 1 the
+                                 # single-reply driver; more pass the GPU budget at 262k (see gpu_headroom_gib, the README)
+load_limit_gb = 240              # FLASHNEXT_LOAD_LIMIT_GB (parallel above 1): how far the sessions may pass the engine's 70% share
+compact_at = ""                  # "" off | "auto" | a fraction, see TensorFold's README
+dashboard = true                 # /dashboard and /stats
+api_key = ""
+extra_args = ""
+extra_env = "FLASHNEXT_NO_LONE=1"   # no lone driver (README); the engine holds its buffers itself
+memory_margin_gib = 8            # `up` refuses when free memory is under the engine's floor plus this
+gpu_headroom_gib = 12            # GPU memory kept for other apps (an idle ComfyUI holds 8): `up` refuses past the GPU budget
+
+[profiles.chat]
+drafts = false
+
+[profiles.reference]
+drafts = false
+
+# The Spark recipe's quality suite and decode ruler run against any OpenAI-compatible URL. `python3 -m mac suite|ruler`
+# clones it at this commit under .external/ (git-ignored) and runs them there; nothing of it is copied into this tree.
+[external]
+spark_recipe_repo = "https://github.com/BobClawblaw/qwen38-flashnext-int4mixed-2x-dgx-sparks.git"
+spark_recipe_sha = "8a7f4c80f146aeb14eaf7a7002cb07b5ad2fef53"
