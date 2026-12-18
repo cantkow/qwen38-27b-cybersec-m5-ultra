@@ -10,7 +10,7 @@ served_name = "Qwen3.8-27B-Cybersec"
 same_as = ""
 
 [engine]
-tensorfold_repo = "https://github.com/BobClawblaw/TensorFold.git"   # the flashnext-shared-vision branch (upstream PR #986)
+tensorfold_repo = "https://github.com/cantkow/TensorFold.git"   # the flashnext-shared-vision branch (upstream PR #986)
 tensorfold_sha = "077998f7d9b14adebec3a2acc2caa47ff7ae6ec7"     # PR #986 on #606: main's engine, images and video, image chats cached, structured output
 tensorfold_src = "~/github/TensorFold"   # a checkout holding the sha; `build` adds a worktree at it under tf_cache
 zig = "~/.local/zig/zig"                 # Zig 0.17.0 (.zig-version in the checkout)
@@ -66,5 +66,5 @@ drafts = false
 # The Spark recipe's quality suite and decode ruler run against any OpenAI-compatible URL. `python3 -m mac suite|ruler`
 # clones it at this commit under .external/ (git-ignored) and runs them there; nothing of it is copied into this tree.
 [external]
-spark_recipe_repo = "https://github.com/BobClawblaw/qwen38-flashnext-int4mixed-2x-dgx-sparks.git"
+spark_recipe_repo = "https://github.com/cantkow/qwen38-flashnext-int4mixed-2x-dgx-sparks.git"
 spark_recipe_sha = "8a7f4c80f146aeb14eaf7a7002cb07b5ad2fef53"

@@ -30,7 +30,7 @@
 
 ## 2026-10-17 (main's engine)
 
-- Engine `8a509ab5` (BobClawblaw/TensorFold `flashnext-shared-vision`, upstream PR #986 stacked on #606): TensorFold
+- Engine `8a509ab5` (cantkow/TensorFold `flashnext-shared-vision`, upstream PR #986 stacked on #606): TensorFold
   main with cwschroeder's shared sessions and our images and video on the Qwen-VL tower TensorFold's 27B uses, in place of
   `7808bee8` (v1.0.7 with its own tower). The recipe harness's speed plan the same night: one stream 138/206/169/211
   tok/s and 0.11-0.12 s to the first token (the previous engine 138/203/170/207, 0.11-0.12 s), two streams 195/262/221/270

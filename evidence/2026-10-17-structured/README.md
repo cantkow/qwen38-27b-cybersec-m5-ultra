@@ -1,6 +1,6 @@
 # Structured output on engine 8e4ba6db (upstream PR #986's head), 2026-10-17
 
-The recipe harness ([BobClawblaw/recipe-harness](https://github.com/BobClawblaw/recipe-harness)) on this Mac (M5 Ultra
+The recipe harness ([recipe-harness](https://recipes.c21r.com)) on this Mac (M5 Ultra
 256 GB), served by this recipe's build of TensorFold `8e4ba6db` (binary sha256 `d6b9a33d238b...`, `meta.json`):
 
     python3 -m harness run qwen38-flashnext-vision-m5 --plan plan.toml

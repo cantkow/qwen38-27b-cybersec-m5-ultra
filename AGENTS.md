@@ -1,7 +1,7 @@
 # Working on this recipe
 
 Serve `TensorFold/Qwen3.8-Flash-Next-MLX-6bit-MTP` with image input on one M5 Ultra with TensorFold's native Metal
-engine, built from the BobClawblaw/TensorFold `flashnext-shared-vision` branch (upstream #986 on #606: main, shared streams, images, video). Everything
+engine, built from the cantkow/TensorFold `flashnext-shared-vision` branch (upstream #986 on #606: main, shared streams, images, video). Everything
 in this tree is original to this project: no code copied from other recipes (the Spark and GLM recipes included), no
 harness dependencies, stdlib Python only.
 

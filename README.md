@@ -11,7 +11,7 @@ through static YaRN x4 ([the 1M window](#the-1m-window)).
 The engine is TensorFold's main with cwschroeder's shared sessions
 ([#606](https://github.com/ashhart/TensorFold/pull/606)) and our images and video on top
 ([#986](https://github.com/ashhart/TensorFold/pull/986), not merged yet), pinned at `394d2e35` on the fork's
-[`flashnext-recipe`](https://github.com/BobClawblaw/TensorFold/tree/flashnext-recipe) branch: #986's head `8e4ba6db`,
+[`flashnext-recipe`](https://github.com/cantkow/TensorFold/tree/flashnext-recipe) branch: #986's head `8e4ba6db`,
 then the 1M window ([#1005](https://github.com/ashhart/TensorFold/pull/1005)) and WebP
 ([#1004](https://github.com/ashhart/TensorFold/pull/1004)), neither merged yet. The measurements below name
 `8eb98182`, the same code before a fix to the engine's docs:
@@ -146,7 +146,7 @@ long prompt read at 2,693 tok/s (3,643 alone) and found its needle. Before this,
 
 Quality, the Spark recipe's suite, thinking off, at 1M with static YaRN x4 on every prompt
 ([`suite/`](evidence/2026-10-11-1m-parallel4/suite/report.md)), beside the same checks on the trained window's plain
-rotary (the text-only sibling, [qwen38-flashnext-mlx6bit-m5-ultra](https://github.com/BobClawblaw/qwen38-flashnext-mlx6bit-m5-ultra)):
+rotary (the text-only sibling, [qwen38-flashnext-mlx6bit-m5-ultra](https://github.com/cantkow/qwen38-flashnext-mlx6bit-m5-ultra)):
 
 | Check | 1M, YaRN x4 | 262k, plain |
 |---|---:|---:|
@@ -273,7 +273,7 @@ each stream's, so four stay the default.
 ## Quick start
 
 ```bash
-git clone https://github.com/BobClawblaw/qwen38-flashnext-vision-m5-ultra.git && cd qwen38-flashnext-vision-m5-ultra
+git clone https://github.com/cantkow/qwen38-flashnext-vision-m5-ultra.git && cd qwen38-flashnext-vision-m5-ultra
 cp local.example.toml local.toml && $EDITOR local.toml   # host, port, paths if not the defaults
 python3 -m mac validate            # the settings and the guards, touches nothing
 python3 -m mac up                  # builds the engine once, finds or downloads the weights, waits for the API

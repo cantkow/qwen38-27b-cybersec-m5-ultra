@@ -64,7 +64,7 @@ Boot the agent out first, then use `up`/`down` by hand if needed.
 - Settings live in `recipe.toml` (defaults) and `local.toml` (this Mac: host 0.0.0.0, port 8888). After a change,
   `python3 -m mac restart`: it waits until no request is in flight, so no reply or tool call is cut off (a bare
   kickstart did that several times on 2026-10-12; `--timeout` and `--force` bound the wait).
-- The engine is pinned by commit (`tensorfold_sha`, BobClawblaw/TensorFold branch `flashnext-shared-vision`, upstream PR #986) and built into
+- The engine is pinned by commit (`tensorfold_sha`, cantkow/TensorFold branch `flashnext-shared-vision`, upstream PR #986) and built into
   `~/.cache/tensorfold-qwen38-vision/engine/<sha>`. To upgrade: set the new sha, `python3 -m mac build`, `python3 -m mac restart`,
   then run the image gate and `python3 -m mac ruler -- --runs 3` before trusting it.
 - Text only (no tower, 1.7 GiB less): set `vision = false` in `local.toml` and `python3 -m mac restart`.
